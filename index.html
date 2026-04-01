@@ -267,6 +267,66 @@
             .hero h1 { font-size: 2.2rem; }
             .nav-links { display: none; } 
         }
+        /* Contact Form Styles (Updated for Dark Mode Form) */
+        .contact-form { 
+            max-width: 600px; 
+            margin: 40px auto; 
+            text-align: right; 
+            background: var(--secondary-color); /* خلفية الكارت */
+            padding: 30px; 
+            border-radius: 10px; 
+            border: 1px solid #30363d; /* إطار خفيف للكارت */
+        }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            color: var(--text-bright); /* لون النص أبيض */
+        }
+
+        /* --- هذا الجزء الجديد الذي سيصلح مشكلتك --- */
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%; 
+            padding: 12px; 
+            background-color: #0d1117; /* لون خلفية الحقل داكن جداً */
+            border: 1px solid #30363d; /* إطار خفيف للحقل */
+            color: var(--text-main); /* لون النص المكتوب أبيض */
+            border-radius: 5px; 
+            font-family: inherit; 
+            transition: 0.3s;
+        }
+
+        /* تنسيق الـ Placeholder (النص التوضيحي الباهت) */
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #8b949e; 
+        }
+
+        /* تأثير عند الضغط على الحقل (Focus) */
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-color); /* الإطار يصبح أخضر */
+            background-color: #161b22;
+        }
+        /* --- نهاية الجزء الجديد --- */
+
+        .submit-btn { 
+            background: var(--accent-color); /* لون الزر أخضر */
+            color: white; 
+            border: none; 
+            padding: 12px 30px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            width: 100%; 
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #2c974b; /* تأثير أخضر داكن عند الوقوف على الزر */
+        }
     </style>
 </head>
 <body>
@@ -374,7 +434,7 @@
         <div class="container">
             <h2 class="section-title">💸 Let's work together</h2>
             <div class="contact-info">
-                <p style="margin-bottom: 40px;">I am always available to discuss new projects or business opportunities with companies</p>
+                <h2>I am always available to discuss new projects or business opportunities with companies</h2>
                     <h1>💜 feel free to contact me</h1> 
                 
                 <div class="contact-item">
@@ -387,6 +447,38 @@
                     <a href="mailto:sherifmario18@gmail.com">sherifmario18@gmail.com</a>
                 </div>
             </div>
+        </div>
+    </section>
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">📩 Contact Me</h2>
+            <form class="contact-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="full-name">:Full Name</label>
+                    <input type="text" id="full-name" name="name" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email-addr">:Email Address (Required)</label>
+                    <input type="email" id="email-addr" name="email" required placeholder="name@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="inquiry">:Inquiry Type</label>
+                    <select id="inquiry" name="type">
+                        <option value="hire">Hire</option>
+                        <option value="general">General</option>
+                        <option value="feedback">Feedback</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="msg">:Your Message</label>
+                    <textarea id="msg" name="message" rows="5" placeholder="How can I help you?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
         </div>
     </section>
 
