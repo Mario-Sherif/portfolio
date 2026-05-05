@@ -102,6 +102,13 @@
             color: var(--text-main);
         }
 
+        .hero-image {
+            width: min(100%, 500px);
+            height: auto;
+            display: block;
+            margin: 0 auto 24px;
+        }
+
         .btn {
             display: inline-block;
             padding: 12px 30px;
@@ -202,6 +209,13 @@
             color: #444d56;
         }
 
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
         .project-content {
             padding: 20px;
         }
@@ -263,9 +277,88 @@
         }
 
         
+        @media (max-width: 991px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .nav-links { display: none; } 
+            .container {
+                width: 94%;
+                padding: 0 12px;
+            }
+
+            .hero {
+                padding: 120px 0 70px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .skills-container,
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .skill-category,
+            .project-content,
+            .contact-form {
+                padding: 20px;
+            }
+
+            .project-card img {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-item {
+                font-size: 1rem;
+            }
+
+            .project-card img {
+                height: 180px;
+            }
+        }
+
+        @media (min-width: 1600px) {
+            .container {
+                max-width: 1440px;
+            }
+
+            .hero h1 {
+                font-size: 3.4rem;
+            }
+
+            .hero p {
+                max-width: 900px;
+                font-size: 1.3rem;
+            }
         }
         /* Contact Form Styles (Updated for Dark Mode Form) */
         .contact-form { 
@@ -348,8 +441,8 @@
     <section id="home" class="hero">
         <div class="container">
             <h1>👋🏼 Hello Iam Mario Sherif</span></h1>
-            <img src="DEV.png" width="500">
-            <p>A full-stack developer specializing in building secure, integrated web applications from scratch. I combine programming power with cybersecurity expertise to protect your data.</p>
+            <img src="DEV.png" class="hero-image" alt="Mario Sherif portfolio cover">
+            <p>A full-stack developer specializing in building secure, integrated web applications from scratch combine programming power with cybersecurity expertise to protect your data</p>
             <a href="#contact" class="btn">💡 Start your project now</a>
         </div>
     </section>
@@ -401,7 +494,7 @@
             <div class="projects-grid">
                 
                 <div class="project-card">
-                    <img src="project1.jpg"  width="565">
+                    <img src="project1.jpg" alt="Secure online store project">
                     <div class="project-content">
                         <h3>Secure online store</h3>
                         <p>A fully integrated e-commerce platform built from scratch, with a focus on securing the payment process and user data against common attacks</p>
@@ -414,7 +507,7 @@
                 </div>
 
                 <div class="project-card">
-                    <img src="project2.jpg"  width="565">
+                    <img src="project2.jpg" alt="CMS project">
                     <div class="project-content">
                         <h3>Content Management System (CMS)</h3>
                         <p>A dedicated blogging system that allows full control over content, with a control panel protected by a two-factor authentication (2FA) system</p>
@@ -484,7 +577,6 @@
 
     <footer>
         <div class="container">
-            <p>&copy; .Mario. All rights reserved 2026</p>
         </div>
     </footer>
 
